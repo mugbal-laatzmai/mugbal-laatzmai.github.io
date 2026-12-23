@@ -175,7 +175,7 @@ function loginD(code){document.body.classList.add('out');$('auth').innerHTML=cod
 const verify=async(f,code,tok)=>{for(let i=1;;i++){const c=await auth(`factors/${f}/challenge`,{},tok);try{return await auth(`factors/${f}/verify`,{challenge_id:c.id,code},tok)}catch(e){if(e?.code!=='mfa_ip_address_mismatch'||i>7)throw e}}};
 async function enter(){note('מתחבר לנתונים…');document.body.classList.remove('out');$('auth').innerHTML='';const role=await rpc('app_role');
  if(!role){document.body.classList.add('out');note('');$('auth').innerHTML='<h2>אין הרשאה</h2><p>החשבון הזה לא רשום כעובד פעיל. פנה למנהל המערכת.</p><div class="acts"><button data-a="logout">יציאה</button></div>';return}
- st.role=role;st.finance=role!=='staff';await loadAll(1);S=sb();note('');draw();if(gret){toast(GMSG[gret]||GMSG.err);gret='';accountD()}
+ st.role=role;st.finance=role!=='staff';await loadAll(1);S=sb();note('');draw();if(gfin){const f=gfin;gfin=0;try{gret=(await gapi('finish',f)).g}catch{gret='err'}}if(gret){toast(GMSG[gret]||GMSG.err);gret='';accountD()}
  const again=()=>document.visibilityState==='visible'&&loadAll().then(()=>note(''),()=>note('אין חיבור כרגע. ייתכן שהנתונים אינם עדכניים.'));setInterval(again,30000);document.addEventListener('visibilitychange',again)}
 async function boot(){st.mode='web';st.finance=false;nav();if(!ses){note('');return loginD()}try{await enter()}catch(e){if(ses)note('אין חיבור לנתונים. בדוק את האינטרנט ורענן את הדף.')}}
 document.addEventListener('submit',async e=>{const f=e.target,go={loginf:1,codef:1,pwf:1,mfaf:1}[f.id];if(!go)return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),b=f.querySelector('.p'),er=f.querySelector('[role=alert]');b.disabled=true;er.textContent='';
@@ -186,8 +186,8 @@ document.addEventListener('submit',async e=>{const f=e.target,go={loginf:1,codef
  catch(x){er.textContent=authMsg(x);b.disabled=false}});
 /* ---------- חשבון Google ---------- */
 const GMSG={ok:'חשבון Google חובר',part:'החשבון חובר, אבל לא אישרת את כל ההרשאות. לחץ "החלף חשבון" וסמן את כולן.',no:'החיבור בוטל. שום דבר לא השתנה.',old:'עבר יותר מדי זמן. נסה שוב.',err:'החיבור ל-Google לא הצליח. נסה שוב.'};
-let gret=new URLSearchParams(location.search).get('g');if(gret)history.replaceState(null,'',location.pathname+location.hash);
-const gapi=async a=>(await api('/functions/v1/google?act='+a,{method:'POST'})).json();
+const gq=new URLSearchParams(location.search);let gret=gq.get('g'),gfin=gq.get('state')&&(gq.get('code')||gq.get('error'))?{state:gq.get('state'),code:gq.get('code'),error:gq.get('error')}:0;if(gret||gfin)history.replaceState(null,'',location.pathname+location.hash);
+const gapi=async(a,b)=>(await api('/functions/v1/google?act='+a,{method:'POST',...(b?{body:JSON.stringify(b)}:{})})).json();
 async function gBox(x){const box=h=>{if(st.dlg?.k==='acc'&&$('gbox'))$('gbox').innerHTML=h};
  try{const g=x||await gapi('status');box(g.on?`<p>${g.live?'מחובר':g.dead?'<strong>החיבור התנתק.</strong> חבר מחדש':'<strong>אין תשובה מ-Google כרגע.</strong> החשבון'}: <bdi class="n">${esc(g.email)}</bdi></p>${g.missing.length?`<p>חסרות הרשאות: ${esc(g.missing.join(', '))}. לחץ "החלף חשבון" וסמן את כולן.</p>`:''}<div class="acts"><button class="p" data-a="gGo">${g.dead?'חבר מחדש':'החלף חשבון'}</button><button data-a="gOff">נתק</button></div>`:'<p>החיבור נעשה במסך של Google. המערכת לא מקבלת את הסיסמה.</p><div class="acts"><button class="p" data-a="gGo">חבר חשבון Google</button></div>')}
  catch(e){box('<p>לא הצלחתי לבדוק את החיבור.</p><div class="acts"><button data-a="gRe">נסה שוב</button></div>')}}
