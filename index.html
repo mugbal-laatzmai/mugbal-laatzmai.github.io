@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכת מימוש זכויות</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lndsogbimtbomtpqrrbq.supabase.co; media-src blob:; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b1510,#eef7f2);--mut:light-dark(#4c5b53,#a5b9ae);--line:light-dark(#cfd9d3,#24402f);--soft:light-dark(#f1f6f3,#0b2117);--em:#00a86b;--emink:light-dark(#00704a,#3fd79b);--pink:light-dark(#ffd6e0,#5a2334);--pinkink:light-dark(#7d1033,#ffd6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#04140d;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:26px;font-weight:800;line-height:1.1;margin:0}h2{font-size:30px;font-weight:800;line-height:1.1;margin:0}h3{font-size:19px;font-weight:700;margin:0 0 8px;line-height:1.3}
+p{margin:0 0 10px;max-width:70ch}
+header label{display:flex;gap:8px;align-items:center;font-weight:500}header select{background:#fff;color:#04140d;border-color:#04140d;width:auto}
+nav{display:flex;overflow-x:auto;background:var(--soft);border-bottom:1px solid var(--line);padding:0 max(3vw - 12px,4px)}
+nav a{flex:none;padding:12px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--em);font-weight:800}
+nav b{background:var(--pink);color:var(--pinkink);border-radius:99px;padding:1px 8px;font-size:13px;margin-inline-start:5px}
+#note{background:var(--pink);color:var(--pinkink);padding:9px max(3vw,16px);font-size:15px}#note:empty{display:none}
+main{max-width:1240px;margin:auto;padding:22px max(3vw,16px) 70px}
+#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}#bar h2{flex:1 1 200px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--mut);border-radius:6px;background:var(--bg);min-height:44px;padding:8px 12px}
+input,select,textarea{width:100%}#bar input,#bar select{width:auto;flex:0 1 190px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--em);flex:none;margin:0}
+textarea{min-height:90px;resize:vertical}
+button{cursor:pointer;font-weight:500}button.p{background:var(--em);color:#04140d;border-color:var(--em);font-weight:700}button.d{color:var(--pinkink);background:var(--pink);border-color:transparent}
+:focus-visible{outline:3px solid var(--emink);outline-offset:2px}
+.rows .row{flex-wrap:wrap}.rows{border-top:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 4px}
+.row>div{flex:1 1 150px}.row strong{font-weight:700}.row small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+button.row{width:100%;text-align:start;border-width:0 0 1px;border-color:var(--line);border-radius:0;font-weight:400}button.row:hover{background:var(--soft)}
+.tag{flex:none;font-size:14px;padding:2px 9px;border-radius:4px;background:var(--soft);white-space:nowrap}.tag.hot{background:var(--pink);color:var(--pinkink);font-weight:700}.tag.ok{background:var(--em);color:#04140d;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:28px}.kpi div{padding:15px;background:var(--soft)}.kpi div:first-child{background:var(--em);color:#04140d}.kpi div.hot{background:var(--pink);color:var(--pinkink)}
+.kpi b{display:block;font-size:32px;font-weight:800;line-height:1.1}
+section{margin-bottom:30px}.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;padding:5px 0}.bar i{display:block;height:18px;background:var(--em)}
+.empty{background:var(--soft);padding:28px 20px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}dialog::backdrop{background:#04140dbb}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px}.form label{font-weight:500}.form .w{grid-column:1/-1}
+.head{display:flex;gap:10px;align-items:start;justify-content:space-between;margin-bottom:14px}.inl{display:flex;gap:8px;flex-wrap:wrap}.inl input{flex:1 1 180px;width:auto}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}pre{white-space:pre-wrap;font:inherit;background:var(--soft);padding:14px;margin:0;overflow-wrap:anywhere}
+a{color:var(--emink)}#toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;z-index:9;border:0}#toast:empty{display:none}
+.dial{display:block;background:var(--em);color:#04140d;font-weight:800;font-size:22px;text-align:center;padding:16px;border-radius:8px;text-decoration:none}
+bdi.n{direction:ltr;unicode-bidi:isolate}
+.out>nav,.out>main,.out header label,.out header button{display:none}#auth:not(:empty){max-width:420px;margin:40px auto;padding:0 16px}#auth label,#dlg section label{display:block;margin-bottom:12px}[role=alert]{color:var(--pinkink);font-weight:700}</style></head><body class="out">
+<header><h1>מערכת מימוש זכויות</h1><label>מי עובד עכשיו <select id="me"></select></label><button data-a="account">החשבון שלי</button></header>
+<nav id="nav" aria-label="מסכים"></nav><div id="note" role="status">מתחבר לנתונים…</div>
+<div id="auth"></div><main><div id="bar"></div><div id="list"></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},hm=()=>new Date().toTimeString().slice(0,5);
+const heD=s=>s?s.slice(0,10).split('-').reverse().join('.'):'ללא תאריך',days=s=>Math.round((new Date(iso()+'T12:00')-new Date(s.slice(0,10)+'T12:00'))/864e5);
+const nis=n=>'<bdi class="n">'+(Math.round(n*100)/100).toLocaleString('he-IL')+' ₪</bdi>',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const COLS=['staff','cases','tasks','inquiries','attendance','finance','messages','law'];
+const VIEWS={today:'היום',cases:'תיקים',inquiries:'פניות',tasks:'משימות',attendance:'נוכחות',finance:'כספים',messages:'הודעות',law:'עדכוני זכויות',manager:'מנהל',help:'עזרה'};
+const STAT=['חדש','איסוף מסמכים','הוגש','ממתין לתשובה','ערר','אושר','נדחה','סגור'],DONE=['אושר','נדחה','סגור'];
+// טיוטה: רשימות הזכויות והמסמכים דורשות אישור של איש מקצוע
+const ID='צילום תעודת זהות וספח',BANK='אישור ניהול חשבון בנק',MED='מסמכים רפואיים עדכניים',PAY='תלושי שכר',POA='ייפוי כוח חתום';
+const RIGHTS={'ביטוח לאומי':{'נכות כללית':[ID,MED,BANK,PAY],'שירותים מיוחדים':[ID,MED,BANK],'ילד נכה':[ID,MED,BANK],'ניידות':[ID,MED,'צילום רישיון נהיגה'],'סיעוד':[ID,MED],'אזרח ותיק':[ID,BANK,'אישורי הכנסות'],'נפגעי עבודה':[ID,MED,PAY,'אישור מעסיק על הפגיעה'],'אבטלה':[ID,PAY,'מכתב סיום העסקה'],'דמי לידה':[ID,PAY,'אישור לידה'],'הבטחת הכנסה':[ID,BANK,'אישורי הכנסות'],'שאירים':[ID,BANK,'תעודת פטירה']},'מס הכנסה':{'החזר מס':[ID,BANK,'טופסי 106'],'פטור ממס עקב נכות':[ID,MED,'טופסי 106'],'נקודות זיכוי':[ID,'טופסי 106']},'דיור':{'סיוע בשכר דירה':[ID,BANK,'חוזה שכירות','אישורי הכנסות'],'דיור ציבורי':[ID,'אישורי הכנסות','חוזה שכירות']},'רשות מקומית':{'הנחה בארנונה':[ID,'חשבון ארנונה','אישורי הכנסות']},'בריאות':{'החזר מקופת חולים':[ID,'קבלות','הפניה רפואית'],'סל שיקום':[ID,MED]},'תחבורה':{'תו חניה לנכה':[ID,MED,'צילום רישיון רכב']},'עבודה ופנסיה':{'זכויות עובד':[ID,PAY,'חוזה עבודה'],'קצבת נכות מקרן פנסיה':[ID,MED,'דוח שנתי מקרן הפנסיה']},'אחר':{'אחר':[ID]}};
+const D=Object.fromEntries(COLS.map(c=>[c,[]])),st={v:'today',q:'',s:'',who:'',m:iso().slice(0,7),dlg:null,mode:'',finance:true,ready:{}};
+let S=null,me='';try{me=localStorage.getItem('zch-me')||''}catch{}
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',4500)};
+const nm=id=>D.staff.find(s=>s.id===id)?.name||'לא שויך',cs=id=>D.cases.find(c=>c.id===id),open=c=>!DONE.includes(c.status);
+const by=(k,d=1)=>(a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),undefined,{numeric:true})*d;
+
+/* ---------- שמירה ---------- */
+const got=(c,rows)=>{D[c]=rows;st.ready[c]=1;draw()};
+const note=t=>$('note').textContent=t;
+const strip=x=>{const{id,...r}=x;return r};
+async function save(c,id,x,msg='נשמר'){if(!S){toast('עדיין מתחבר. נסה שוב בעוד רגע.');return false}try{await S.save(c,id||uid(),x);if(msg)toast(msg);return true}catch(e){toast(e?.status===403?'אין לך הרשאה לפעולה הזאת.':'השמירה נכשלה. הנתון לא נשמר, נסה שוב.');return false}}
+async function del(c,id){try{await S.del(c,id);toast('נמחק');return true}catch(e){toast(e?.status===403?'אין לך הרשאה לפעולה הזאת.':'המחיקה נכשלה.');return false}}
+/* ---------- תזכורות אוטומטיות ---------- */
+function reminders(d=D,t=iso()){const out=[],add=(date,text,sub,c,id)=>out.push({date,text,sub,c,id,lvl:date<t?0:date===t?1:2}),wk=plus(7);
+ for(const c of d.cases)if(open(c)){if(!c.nextDate)add(t,'לקבוע צעד הבא: '+c.name,'לתיק אין תאריך לטיפול','cases',c.id);else if(c.nextDate<=wk)add(c.nextDate,(c.next||'טיפול בתיק')+': '+c.name,c.right+' · '+nm(c.staff),'cases',c.id)}
+ for(const k of d.tasks)if(!k.done&&k.due&&k.due<=wk)add(k.due,k.title,'משימה · '+nm(k.staff),'tasks',k.id);
+ for(const q of d.inquiries)if(q.status==='פתוחה')q.date<=wk&&add(q.date,'לחזור אל '+q.name,'פנייה · '+(q.topic||''),'inquiries',q.id);
+ return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+const hours=a=>{if(!a.in||!a.out)return 0;const m=s=>+s.slice(0,2)*60+ +s.slice(3,5);let x=m(a.out)-m(a.in);if(x<0)x+=1440;return x/60};
+const hh=h=>{const m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+
+/* ---------- טפסים ---------- */
+const staffO=()=>[['','לא שויך'],...D.staff.filter(s=>s.active!=='לא').map(s=>[s.id,s.name])],caseO=()=>[['','ללא תיק'],...D.cases.map(c=>[c.id,c.num+' · '+c.name])];
+const F={
+ cases:['תיק',[['name','שם הלקוח','text',1],['phone','טלפון','tel'],['area','תחום','select',1,()=>Object.keys(RIGHTS)],['right','סוג הזכות','select',1,x=>Object.keys(RIGHTS[x.area]||RIGHTS['ביטוח לאומי'])],['status','מצב','select',1,()=>STAT],['prio','דחיפות','select',1,()=>['רגילה','דחופה']],['staff','עובד מטפל','select',0,staffO],['next','הצעד הבא','text'],['nextDate','תאריך לטיפול','date'],['notes','הערות','area']]],
+ tasks:['משימה',[['title','מה צריך לעשות','text',1],['due','עד תאריך','date'],['staff','מי עושה','select',0,staffO],['case','תיק','select',0,caseO]]],
+ inquiries:['פנייה',[['name','שם הפונה','text',1],['phone','טלפון','tel'],['topic','נושא','text'],['channel','איך פנה','select',1,()=>['טלפון','הקו',...(D.inquiries.some(q=>q.channel==='Jawab')?['Jawab']:[]),'דוא"ל','הגיע למשרד','הפניה']],['date','תאריך','date',1],['status','מצב','select',1,()=>['פתוחה','טופלה']],['staff','מי מטפל','select',0,staffO],['notes','פרטים','area']]],
+ attendance:['רישום נוכחות',[['staff','עובד','select',1,staffO],['date','תאריך','date',1],['in','כניסה','time',1],['out','יציאה','time'],['note','הערה','text']]],
+ finance:['תנועה כספית',[['kind','סוג','select',1,()=>['הכנסה','הוצאה']],['amount','סכום בשקלים','number',1],['date','תאריך','date',1],['desc','תיאור','text',1],['case','תיק','select',0,caseO],['paid','שולם','select',1,()=>['כן','לא']]]],
+ messages:['הודעה',[['to','אל','select',0,()=>[['','כל העובדים'],...staffO().slice(1)]],['text','ההודעה','area',1]]],
+ law:['עדכון',[['title','כותרת','text',1],['area','תחום','select',1,()=>Object.keys(RIGHTS)],['date','תאריך','date',1],['link','קישור למקור','url'],['text','מה השתנה','area'],['ok','נבדק על ידי איש מקצוע','select',1,()=>['לא','כן']]]],
+ staff:['עובד',[['name','שם','text',1],['role','תפקיד','select',1,()=>['עובד','מנהל']],['email','דוא"ל לכניסה','email'],['active','פעיל','select',1,()=>['כן','לא']]]]};
+const NEW=c=>({cases:{area:'ביטוח לאומי',right:'נכות כללית',status:'חדש',prio:'רגילה',staff:me,next:'שיחת היכרות',nextDate:iso()},tasks:{staff:me,due:iso()},inquiries:{date:iso(),status:'פתוחה',channel:'טלפון',staff:me},attendance:{staff:me,date:iso(),in:hm()},finance:{kind:'הכנסה',date:iso(),paid:'כן'},law:{date:iso(),ok:'לא',area:'ביטוח לאומי'},staff:{role:'עובד',active:'כן'}}[c]||{});
+const optH=(o,v)=>o.map(k=>Array.isArray(k)?k:[k,k]).map(([a,b])=>`<option value="${esc(a)}"${a===(v??'')?' selected':''}>${esc(b)}</option>`).join('');
+function form(c,id,pre){const x=pre||(id?D[c].find(r=>r.id===id):NEW(c));if(!x)return shut();st.dlg={k:'form',c,id,v:x};
+ const f=([k,l,t,r,o])=>{const a=`id="f-${k}" name="${k}"${r?' required':''}`,v=x[k];let o2=o&&o(x);if(o2&&v&&!o2.some(q=>(Array.isArray(q)?q[0]:q)===v))o2=[...o2,[v,k==='staff'?nm(v):v]];
+  return`<label class="${t==='area'?'w':''}">${l}${r?' *':''}${t==='select'?`<select ${a}>${optH(o2,v)}</select>`:t==='area'?`<textarea ${a}>${esc(v)}</textarea>`:`<input ${a} type="${t}" value="${esc(v)}"${t==='number'?' min="0" step="0.01"':''}${t==='tel'?' dir="ltr"':''}>`}</label>`};
+ show(`<div class="head"><h2>${F[c][0]}: ${id?'עריכה':'הוספה'}</h2><button data-a="shut">סגור</button></div><form id="frm"><div class="form">${F[c][1].map(f).join('')}</div><div class="acts"><button class="p">שמור</button>${id?`<button type="button" class="d" data-a="ask" data-c="${c}" data-id="${id}">מחק</button>`:''}</div></form>`)}
+const show=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()},shut=()=>{st.dlg=null;$('dlg').close()};
+const vals=()=>Object.fromEntries(new FormData($('frm')));
+const logOf=(c,t)=>[...(c.log||[]),{at:iso()+' '+hm(),by:me,text:t}];
+$('dlg').addEventListener('close',()=>st.dlg=null);
+$('dlg').addEventListener('change',e=>{if(e.target.id==='f-area'&&st.dlg?.c==='cases'){$('f-right').innerHTML=optH(Object.keys(RIGHTS[e.target.value]))}
+ if(e.target.dataset.doc!=null){const c=cs(st.dlg.id);save('cases',c.id,{docs:c.docs.map((d,i)=>i==e.target.dataset.doc?{...d,ok:e.target.checked}:d)},'')}
+ if(e.target.id==='c-stat'){const c=cs(st.dlg.id);save('cases',c.id,{status:e.target.value,log:logOf(c,'המצב שונה ל: '+e.target.value)})}
+ if(e.target.id==='c-let'){st.dlg.let=e.target.value;$('letter').textContent=LET[e.target.value](cs(st.dlg.id))}});
+$('dlg').addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='frm'){const{c,id,from}=st.dlg,x=vals(),btn=e.target.querySelector('.p');btn.disabled=true;
+  if(c==='finance')x.amount=Number(x.amount);if(c==='messages'){x.by=me;x.at=iso()+' '+hm()}
+  if(c==='tasks'&&!id)x.done=false;
+  const nid=id||uid();
+  if(c==='cases'){const o=id&&cs(id);if(!o){x.num=String(Math.max(1000,...D.cases.map(k=>+k.num||0))+1);x.opened=iso();x.docs=[POA,...RIGHTS[x.area][x.right]].map(n=>({n,ok:false}));x.log=[{at:iso()+' '+hm(),by:me,text:'התיק נפתח'}]}
+   else{if(o.right!==x.right){const old=o.docs||[];x.docs=[...old,...RIGHTS[x.area][x.right].filter(n=>!old.some(k=>k.n===n)).map(n=>({n,ok:false}))]}if(o.status!==x.status)x.log=logOf(o,'המצב שונה ל: '+x.status)}}
+  if(await save(c,nid,x)){if(from)await save('inquiries',from,{status:'טופלה',case:nid},'');c==='cases'?caseD(nid):shut()}else btn.disabled=false}
+ if(e.target.id==='logf'){const i=$('c-log'),t=i.value.trim(),c=cs(st.dlg.id);if(t&&await save('cases',c.id,{log:logOf(c,t)})){$('c-log').value='';caseD(c.id)}}
+ if(e.target.id==='nextf'){const c=cs(st.dlg.id);await save('cases',c.id,{next:$('c-next').value,nextDate:$('c-date').value})}
+ if(e.target.id==='docf'){const i=$('c-doc'),t=i.value.trim(),c=cs(st.dlg.id);if(t&&await save('cases',c.id,{docs:[...(c.docs||[]),{n:t,ok:false}]})){$('c-doc').value='';caseD(c.id)}}});
+
+/* ---------- תיק ומכתבים (טיוטות) ---------- */
+const miss=c=>(c.docs||[]).filter(d=>!d.ok).map(d=>d.n);
+const LET={'בקשת מסמכים':c=>`לכבוד ${c.name},\n\nשלום וברכה,\n\nלצורך הטיפול בנושא "${c.right}" חסרים לנו המסמכים הבאים:\n${miss(c).map(x=>'• '+x).join('\n')||'• אין מסמכים חסרים'}\n\nנשמח לקבלם בהקדם, כדי שנוכל להתקדם.\n\nבברכה,\n${me?nm(me):''}`,
+ 'עדכון ללקוח':c=>`לכבוד ${c.name},\n\nשלום וברכה,\n\nרצינו לעדכן שהטיפול בנושא "${c.right}" נמצא כעת בשלב: ${c.status}.\nהצעד הבא: ${c.next||'ייקבע בהמשך'}.\n\nנמשיך לעדכן בכל התפתחות.\n\nבברכה,\n${me?nm(me):''}`,
+ 'פנייה לרשות':c=>`לכבוד ${c.area==='אחר'?'הגורם המטפל':c.area},\n\nהנדון: ${c.name}, ${c.right}\n\nשלום רב,\n\nבשם הלקוח הנ"ל, ובהתאם לייפוי הכוח המצורף, אנו מבקשים לקבל עדכון על מצב הבקשה ועל מסמכים נוספים הנדרשים להשלמתה.\n\nבכבוד רב,\n${me?nm(me):''}`,
+ 'טיוטת ערר':c=>`לכבוד ${c.area},\n\nהנדון: ערר על החלטה, ${c.name}, ${c.right}\n\nשלום רב,\n\nאנו מבקשים לערור על ההחלטה בעניינו של הלקוח הנ"ל.\n\nעיקרי ההחלטה: \nהנימוקים לערר: \nהמסמכים המצורפים: \n\nבכבוד רב,\n${me?nm(me):''}`};
+function caseD(id){const c=cs(id);if(!c)return st.dlg&&shut();const L=st.dlg?.let||'בקשת מסמכים',keep={};if(st.dlg?.k==='case'&&st.dlg.id===id)for(const i of['c-log','c-doc','c-next','c-date'])if($(i)&&$(i).value!==$(i).defaultValue)keep[i]=$(i).value;const fo=document.activeElement?.id,top=$('dlg').scrollTop;
+ st.dlg={k:'case',id,let:L};const m=miss(c),docs=c.docs||[],tk=D.tasks.filter(t=>t.case===id);
+ show(`<div class="head"><div><h2>${esc(c.name)}</h2>תיק <bdi class="n">${esc(c.num)}</bdi> · ${esc(c.right)} · ${esc(nm(c.staff))}${c.phone?` · <bdi class="n">${esc(c.phone)}</bdi>`:''}</div><button data-a="shut">סגור</button></div>
+ <section class="inl"><label style="flex:1 1 180px">מצב<select id="c-stat">${optH(STAT,c.status)}</select></label><button data-a="edit" data-c="cases" data-id="${id}" style="align-self:end">ערוך פרטים</button>${c.phone?callB('cases',id,'end'):''}</section>
+ <section><h3>הצעד הבא</h3><form id="nextf" class="inl"><input id="c-next" aria-label="הצעד הבא" value="${esc(c.next)}"><input id="c-date" type="date" aria-label="תאריך" value="${esc(c.nextDate)}"><button class="p">שמור</button></form></section>
+ <section><h3>מסמכים: ${docs.length-m.length} מתוך ${docs.length} התקבלו</h3>${docs.map((d,i)=>`<label class="chk"><input type="checkbox" id="doc-${i}" data-doc="${i}"${d.ok?' checked':''}>${esc(d.n)}</label>`).join('')}<form id="docf" class="inl"><input id="c-doc" aria-label="מסמך נוסף" placeholder="מסמך נוסף"><button>הוסף</button></form></section>
+ ${tk.length?`<section><h3>משימות בתיק</h3><div class="rows">${tk.map(taskR).join('')}</div></section>`:''}
+ <section><h3>יומן טיפול</h3><form id="logf" class="inl"><input id="c-log" aria-label="תיעוד חדש" placeholder="מה נעשה?"><button class="p">הוסף ליומן</button></form><div class="rows" style="margin-top:12px">${[...(c.log||[])].reverse().map(l=>`<div class="row"><div>${esc(l.text)}<small>${heD(l.at)} ${esc(l.at.slice(11))} · ${esc(nm(l.by))}</small></div></div>`).join('')}</div></section>
+ ${c.notes?`<section><h3>הערות</h3><pre>${esc(c.notes)}</pre></section>`:''}
+ <section><h3>מכתבים</h3><p>טיוטה בלבד. יש לבדוק לפני השליחה.</p><div class="inl"><select id="c-let" aria-label="סוג מכתב" style="flex:1;width:auto">${optH(Object.keys(LET),L)}</select><button data-a="copy">העתק</button></div><pre id="letter" style="margin-top:10px">${esc(LET[L](c))}</pre></section>`);
+ for(const i in keep)$(i).value=keep[i];if(fo&&$(fo)&&$('dlg').contains($(fo)))$(fo).focus();$('dlg').scrollTop=top}
+
+/* ---------- שיחות מהמכשיר ---------- */
+// מספר ישראלי הופך לבינלאומי, כדי שהחיוג יעבוד גם מחו"ל
+const dial=p=>{const x=String(p||'').replace(/[^\d+]/g,'');return/^0[2-9]\d{7,8}$/.test(x)?'+972'+x.slice(1):/^00[1-9]\d{7,13}$/.test(x)?'+'+x.slice(2):/^\+[1-9]\d{7,14}$/.test(x)?x:/^\*\d{3,5}$/.test(String(p||'').trim())?String(p).trim():''};
+const callB=(c,id,al)=>`<button class="p" data-a="call" data-c="${c}" data-id="${id}"${al?` style="align-self:${al}"`:''}>התקשר</button>`;
+const queue=()=>{const seen=new Set();return reminders().filter(x=>x.lvl<2&&(!st.who||D[x.c].find(k=>k.id===x.id)?.staff===st.who)).map(x=>x.c==='tasks'?{c:'cases',id:D.tasks.find(t=>t.id===x.id)?.case}:{c:x.c,id:x.id}).filter(x=>{const r=x.id&&D[x.c].find(k=>k.id===x.id),k=x.c+x.id;return r?.phone&&!seen.has(k)&&seen.add(k)})};
+function callD(c,id,q){const x=D[c].find(r=>r.id===id);if(!x)return shut();const n=dial(x.phone);st.dlg={k:'call',c,id,q};
+ show(`<div class="head"><div><h2>${esc(x.name)}</h2>${esc(c==='cases'?x.right+' · '+(x.next||''):x.topic)}${q?` · נשארו עוד ${q.length} ברשימה`:''}</div><button data-a="shut">סגור</button></div>
+ ${n?`<a class="dial" id="dial" href="tel:${esc(n)}">התקשר <bdi class="n">${esc(n)}</bdi></a><div class="acts"><button data-a="copyN" data-n="${esc(n)}">העתק מספר</button></div><p style="margin-top:10px">אם החיוג לא נפתח, העתק את המספר והדבק אותו בחייגן. שיחה מחו"ל עלולה לעלות כסף, לפי המסלול שלך.</p>`:`<p class="empty">${/^000/.test(x.phone||'')?'זה מספר לדוגמה, ואי אפשר לחייג אליו.':'המספר לא תקין. ערוך את הפרטים ותקן אותו.'}</p>`}
+ <h3 style="margin-top:18px">מה היה בשיחה?</h3><label for="call-note">הערה, לא חובה</label><input id="call-note"><div class="acts"><button class="p" data-a="res" data-r="שיחה: ענה">ענה</button><button data-a="res" data-r="שיחה: לא ענה">לא ענה, לנסות מחר</button><button data-a="res" data-r="שיחה: ביקש שנחזור">ביקש שנחזור מחר</button>${q?'<button data-a="skip">דלג</button>':''}</div>`)}
+
+/* ---------- כניסה ושמירה ב-Supabase ---------- */
+// המפתח כאן ציבורי מטבעו. ההרשאות נאכפות בשרת, לפי המשתמש שנכנס.
+const SB='https://lndsogbimtbomtpqrrbq.supabase.co',PK='sb_publishable_9q7A2pd1AQTffRY5Fmq0mg_qJP0Sj6k',jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+let ses=jget('zch-s'),refr=null;
+const keepS=s=>{ses=s;try{s?localStorage.setItem('zch-s',JSON.stringify(s)):localStorage.removeItem('zch-s')}catch{}};
+const auth=async(p,body,tok,method='POST')=>{const r=await fetch(SB+'/auth/v1/'+p,{method,headers:{apikey:PK,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:body?JSON.stringify(body):undefined}),j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error_code||'',status:r.status};return j};
+const mkS=j=>({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000,email:j.user.email,f:(j.user.factors||[]).filter(v=>v.status==='verified').map(v=>v.id)});
+const out=()=>{keepS(null);location.reload()};
+const token=async()=>{if(!ses)throw{status:401};if(Date.now()<ses.x)return ses.a;
+ return refr||=(async()=>{try{const l=jget('zch-s');if(l&&l.x>Date.now()){ses=l;return l.a}keepS(mkS(await auth('token?grant_type=refresh_token',{refresh_token:ses.r})));return ses.a}catch(e){if([400,401,403].includes(e?.status))out();throw e}finally{refr=null}})()};
+const api=async(p,o={})=>{const r=await fetch(SB+p,{...o,headers:{apikey:PK,Authorization:'Bearer '+await token(),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers}});if(!r.ok)throw{status:r.status};return r};
+const rpc=async(f,x={})=>(await api('/rest/v1/rpc/'+f,{method:'POST',body:JSON.stringify(x)})).json();
+let mark='',busy=0;
+const stamp=async()=>{const r=await api('/rest/v1/records?select=updated_at&order=updated_at.desc&limit=1',{headers:{Prefer:'count=exact'}});return r.headers.get('content-range')+JSON.stringify(await r.json())};
+async function loadAll(force){const m=await stamp();if(!force&&m===mark)return;const n=busy,all=[];for(let i=0;;i+=1000){const a=await(await api('/rest/v1/records?select=col,id,data&order=col,id&limit=1000&offset='+i)).json();all.push(...a);if(a.length<1000)break}
+ if(n!==busy)return;mark=m;for(const c of COLS){D[c]=[];st.ready[c]=1}for(const x of all)D[x.col]?.push({...x.data,id:x.id});
+ const w=D.staff.find(s=>s.active!=='לא'&&String(s.email||'').trim().toLowerCase()===ses.email.toLowerCase());if(w){me=w.id;st.lock=1}draw()}
+const sb=()=>({save:async(c,id,x)=>{busy++;const d={...await rpc('save_record',{p_col:c,p_id:id,p_data:x}),id};busy++;got(c,D[c].some(r=>r.id===id)?D[c].map(r=>r.id===id?d:r):[...D[c],d])},
+ del:async(c,id)=>{busy++;const r=await(await api(`/rest/v1/records?col=eq.${c}&id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:{Prefer:'return=representation'}})).json();busy++;if(!r.length&&D[c].some(k=>k.id===id))throw{status:403};got(c,D[c].filter(k=>k.id!==id))}});
+const authMsg=e=>e?.status===429?'יותר מדי ניסיונות. חכה כמה דקות ונסה שוב.':e?.code==='invalid_credentials'?'המייל או הסיסמה לא נכונים.':e?.code==='weak_password'?'הסיסמה חלשה מדי. בחר סיסמה של 10 תווים לפחות.':e?.code==='same_password'?'זו הסיסמה הקיימת. בחר סיסמה אחרת.':e?.code==='reauthentication_needed'?'צא מהמערכת, היכנס שוב ונסה מיד.':e?.code==='mfa_ip_address_mismatch'?'החיבור לאינטרנט התחלף באמצע. נסה שוב.':/mfa_verification|mfa_challenge|otp/.test(e?.code||'')?'הקוד לא נכון. נסה את הקוד החדש שמופיע באפליקציה.':e?.status?'הפעולה נכשלה. נסה שוב.':'אין חיבור לאינטרנט כרגע. נסה שוב.';
+let pend=null;
+function loginD(code){document.body.classList.add('out');$('auth').innerHTML=code?`<h2>אימות דו־שלבי</h2><form id="codef"><label>הקוד מאפליקציית האימות<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" dir="ltr" required></label><div class="acts"><button class="p">כניסה</button><button type="button" data-a="logout">ביטול</button></div><p id="autherr" role="alert"></p></form>`:`<h2>כניסה למערכת</h2><form id="loginf"><label>דוא"ל<input name="email" type="email" autocomplete="username" dir="ltr" required></label><label>סיסמה<input name="password" type="password" autocomplete="current-password" dir="ltr" required></label><div class="acts"><button class="p">כניסה</button></div><p id="autherr" role="alert"></p></form><p>שכחת סיסמה? פנה למנהל המערכת.</p>`;$('auth').querySelector('input').focus()}
+// ברשת סלולרית כתובת האינטרנט עלולה להתחלף בין שני השלבים, והשרת דוחה. מנסים שוב.
+const verify=async(f,code,tok)=>{for(let i=1;;i++){const c=await auth(`factors/${f}/challenge`,{},tok);try{return await auth(`factors/${f}/verify`,{challenge_id:c.id,code},tok)}catch(e){if(e?.code!=='mfa_ip_address_mismatch'||i>7)throw e}}};
+async function enter(){note('מתחבר לנתונים…');document.body.classList.remove('out');$('auth').innerHTML='';const role=await rpc('app_role');
+ if(!role){document.body.classList.add('out');note('');$('auth').innerHTML='<h2>אין הרשאה</h2><p>החשבון הזה לא רשום כעובד פעיל. פנה למנהל המערכת.</p><div class="acts"><button data-a="logout">יציאה</button></div>';return}
+ st.role=role;st.finance=role!=='staff';await loadAll(1);S=sb();note('');draw();
+ const again=()=>document.visibilityState==='visible'&&loadAll().then(()=>note(''),()=>note('אין חיבור כרגע. ייתכן שהנתונים אינם עדכניים.'));setInterval(again,30000);document.addEventListener('visibilitychange',again)}
+async function boot(){st.mode='web';st.finance=false;nav();if(!ses){note('');return loginD()}try{await enter()}catch(e){if(ses)note('אין חיבור לנתונים. בדוק את האינטרנט ורענן את הדף.')}}
+document.addEventListener('submit',async e=>{const f=e.target,go={loginf:1,codef:1,pwf:1,mfaf:1}[f.id];if(!go)return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),b=f.querySelector('.p'),er=f.querySelector('[role=alert]');b.disabled=true;er.textContent='';
+ try{if(f.id==='loginf'){const s=mkS(await auth('token?grant_type=password',{email:v.email.trim(),password:v.password}));if(s.f.length){pend=s;return loginD(1)}keepS(s);await enter()}
+  else if(f.id==='codef'){keepS(mkS(await verify(pend.f[0],v.code,pend.a)));pend=null;await enter()}
+  else if(f.id==='pwf'){if(v.p1!==v.p2){er.textContent='שתי הסיסמאות לא זהות.';b.disabled=false;return}await auth('user',{password:v.p1},await token(),'PUT');shut();toast('הסיסמה הוחלפה')}
+  else{const s=mkS(await verify(st.dlg.fid,v.code,await token()));s.f=[st.dlg.fid];keepS(s);shut();toast('האימות הדו־שלבי הופעל')}}
+ catch(x){er.textContent=authMsg(x);b.disabled=false}});
+function accountD(){st.dlg={k:'acc'};show(`<div class="head"><div><h2>החשבון שלי</h2><bdi class="n">${esc(ses.email)}</bdi></div><button data-a="shut">סגור</button></div>
+ <section><h3>אימות דו־שלבי</h3>${ses.f.length?'<p>פעיל. בכל כניסה תתבקש להקליד קוד מאפליקציית האימות.</p>':'<p>מגן על פרטי הלקוחות גם אם מישהו גילה את הסיסמה. צריך אפליקציית אימות, למשל Google Authenticator.</p><div class="acts"><button class="p" data-a="mfa">הפעל אימות דו־שלבי</button></div>'}</section>
+ <section><h3>החלפת סיסמה</h3><form id="pwf"><label>סיסמה חדשה, 10 תווים לפחות<input name="p1" type="password" minlength="10" autocomplete="new-password" dir="ltr" required></label><label>שוב, לאימות<input name="p2" type="password" minlength="10" autocomplete="new-password" dir="ltr" required></label><div class="acts"><button class="p">החלף סיסמה</button></div><p role="alert"></p></form></section><div class="acts"><button data-a="logout">יציאה מהמערכת</button></div>`)}
+async function mfaD(b,el){el.disabled=true;try{const t=await token(),u=await auth('user',null,t,'GET');for(const f of u.factors||[])if(f.status!=='verified')await auth('factors/'+f.id,null,t,'DELETE');
+  const r=await auth('factors',{factor_type:'totp',friendly_name:'app-'+Date.now()},t);st.dlg={k:'mfa',fid:r.id};
+  show(`<div class="head"><h2>הפעלת אימות דו־שלבי</h2><button data-a="shut">סגור</button></div><p>1. העתק את המפתח והוסף אותו באפליקציית האימות, באפשרות "הזנת מפתח הגדרה".</p><pre id="sec" dir="ltr">${esc(r.totp.secret)}</pre><div class="acts"><button data-a="copyS">העתק מפתח</button></div><p style="margin-top:14px">שמור את המפתח גם במקום פרטי ומוגן. בלעדיו, אם המכשיר יאבד, רק מנהל המערכת יוכל לפתוח לך את הכניסה.</p><form id="mfaf"><label>2. הקלד את הקוד שמופיע באפליקציה<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" dir="ltr" autocomplete="one-time-code" required></label><div class="acts"><button class="p">הפעל</button></div><p role="alert"></p></form>`)}
+ catch(e){toast(authMsg(e));el.disabled=false}}
+
+/* ---------- הודעות קוליות, ישירות מהקו ---------- */
+const vmOf=x=>{const m=x.at.match(/^(\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d)/);return m&&{id:'vm-'+x.f+'-'+m[3]+m[2]+m[1]+m[4].replace(':',''),m:x.at,f:x.f,phone:x.phone,date:`${m[3]}-${m[2]}-${m[1]}`,time:m[4],at:m[3]+m[2]+m[1]+m[4]}};
+const lineErr=e=>e?.status===404?'ההקלטה כבר לא נמצאת בקו.':e?.status===403||e?.status===401?'אין לך הרשאה להודעות מהקו.':'לא הצלחתי להתחבר לקו. נסה שוב בעוד רגע.';
+function voiceD(){st.dlg={k:'voice',vm:[]};show(`<div class="head"><h2>הודעות מהקו</h2><button data-a="shut">סגור</button></div><p>אפשר להאזין, ואז ללחוץ "הוסף" כדי לפתוח פנייה.</p><div id="vlist"><p class="empty">טוען הודעות…</p></div>`);loadVoice()}
+async function loadVoice(){const box=h=>{if(st.dlg?.k==='voice'&&$('vlist'))$('vlist').innerHTML=h};
+ try{const a=await(await api('/functions/v1/line')).json();if(st.dlg?.k!=='voice')return;st.dlg.vm=a.map(vmOf).filter(Boolean).sort((x,y)=>y.at.localeCompare(x.at)).slice(0,300);
+  box(rows(st.dlg.vm,v=>`<div class="row"><div><strong><bdi class="n">${esc(v.phone||'מספר חסוי')}</bdi></strong><small>${heD(v.date)} ${esc(v.time)}</small></div>${playB(v.m,v.f)}${D.inquiries.some(q=>q.id===v.id)?'<span class="tag ok">נוסף</span>':`<button class="p" data-a="vadd" data-id="${esc(v.id)}">הוסף</button>`}</div>`,'אין הודעות מהקו'))}
+ catch(e){box(`<p class="empty">${lineErr(e)}</p><div class="acts"><button data-a="vretry">נסה שוב</button></div>`)}}
+const lineAudio=async(at,f)=>(await api('/functions/v1/line?'+new URLSearchParams({f,at}))).blob();
+const playB=(m,f)=>`<button data-a="vplay" data-m="${esc(m)}" data-f="${esc(f)}">האזן</button>`;
+
+/* ---------- מסכים ---------- */
+const add=(c,t)=>`<button class="p" data-a="new" data-c="${c}">${t}</button>`,rows=(a,f,e)=>a.length?`<div class="rows">${a.map(f).join('')}</div>`:`<p class="empty">${e}</p>`;
+const srch='<input id="q" type="search" placeholder="חיפוש" aria-label="חיפוש">',has=x=>!st.q||JSON.stringify(x).toLowerCase().includes(st.q.toLowerCase());
+const caseR=c=>`<button class="row" data-a="case" data-id="${c.id}"><div><strong>${esc(c.name)}</strong> <bdi class="n">${esc(c.num)}</bdi><small>${esc(c.right)} · ${esc(nm(c.staff))}${open(c)?' · '+esc(c.next||'ללא צעד הבא')+' · '+heD(c.nextDate):''}</small></div>${c.prio==='דחופה'?'<span class="tag hot">דחוף</span>':''}<span class="tag${c.status==='אושר'?' ok':''}">${esc(c.status)}</span></button>`;
+const taskR=t=>`<div class="row"><input type="checkbox" id="t-${t.id}" data-task="${t.id}" aria-label="בוצע"${t.done?' checked':''}><div>${esc(t.title)}<small>${esc(nm(t.staff))}${cs(t.case)?' · '+esc(cs(t.case).name):''} · ${heD(t.due)}</small></div>${!t.done&&t.due&&t.due<iso()?'<span class="tag hot">באיחור</span>':''}<button data-a="edit" data-c="tasks" data-id="${t.id}">ערוך</button></div>`;
+const ed=(c,r,t,s,g='')=>`<button class="row" data-a="edit" data-c="${c}" data-id="${r.id}"><div><strong>${t}</strong><small>${s}</small></div>${g}</button>`;
+const monthI=()=>`<input type="month" id="mon" aria-label="חודש" value="${st.m}">`;
+const HELP=[['איך פותחים תיק?','במסך "תיקים" לוחצים "תיק חדש", ממלאים שם וסוג זכות ושומרים. רשימת המסמכים נוצרת לבד.'],['איך עובדות התזכורות?','כל תיק פתוח עם תאריך לטיפול מופיע במסך "היום" עד שבוע מראש. תיק בלי תאריך, משימה באיחור ופנייה פתוחה מופיעים גם הם.'],['איך מסמנים שמסמך התקבל?','פותחים את התיק ומסמנים את התיבה ליד המסמך.'],['איך מתקשרים ללקוח?','לוחצים "התקשר" בתיק או בפנייה. החייגן של המכשיר נפתח עם המספר, ואתה מאשר את החיוג. אחרי השיחה בוחרים מה היה, והמערכת מתעדת. הכפתור "התחל שיחות להיום" עובר על הלקוחות אחד אחרי השני.'],['איך רואים הודעות מהקו?','במסך "פניות" לוחצים "הודעות מהקו". מאזינים להקלטה, ולוחצים "הוסף" כדי לפתוח פנייה עם מספר הטלפון.'],['איך רושמים נוכחות?','בוחרים את השם למעלה, ואז במסך "נוכחות" לוחצים "כניסה" או "יציאה". טעות מתקנים בלחיצה על השורה.'],['איך הופכים פנייה לתיק?','במסך "פניות" לוחצים "פתח תיק" ליד הפנייה.'],['איך מכינים מכתב?','פותחים תיק, גוללים ל"מכתבים", בוחרים סוג ולוחצים "העתק". תמיד בודקים לפני השליחה.'],['איך שומרים גיבוי?','במסך "מנהל" לוחצים "הורד גיבוי". הקובץ כולל פרטים של לקוחות, ולכן שומרים אותו במקום מוגן.'],['איך מוסיפים עובד?','במסך "מנהל" לוחצים "עובד חדש" ורושמים את הדוא"ל שלו. אחר כך פותחים לו משתמש עם אותו דוא"ל ב-Supabase, תחת Authentication ואז Users.'],['איך חוסמים עובד שעזב?','במסך "מנהל" פותחים את העובד ומשנים את "פעיל" ל"לא". הגישה נחסמת מיד.'],['איך מפעילים אימות דו־שלבי?','לוחצים למעלה "החשבון שלי", ואז "הפעל אימות דו־שלבי".'],['האם בחירת השם למעלה היא סיסמה?','לא. היא רק מסמנת מי עשה כל פעולה. הגישה עצמה נקבעת לפי החשבון שאיתו נכנסים.'],['האם רשימות הזכויות מאושרות?','לא. אלו טיוטות, ואיש מקצוע צריך לבדוק ולאשר אותן.']];
+const V={
+ today:[()=>`<h2>מה עושים היום</h2>${add('cases','תיק חדש')}<button data-a="new" data-c="inquiries">פנייה חדשה</button><button data-a="queue">התחל שיחות להיום</button><select id="who" aria-label="סינון לפי עובד">${optH([['','כל העובדים'],...staffO().slice(1)],st.who)}</select>`,()=>{
+  if(!D.cases.length&&!D.staff.length&&st.ready.cases&&st.ready.staff)return`<div class="empty"><h3>המערכת מוכנה ועדיין ריקה</h3><p>אפשר לטעון נתונים לדוגמה כדי לראות איך הכול עובד, ולמחוק אותם אחר כך בלחיצה אחת במסך "מנהל".</p><div class="acts"><button class="p" data-a="sample">טען נתונים לדוגמה</button><button data-a="new" data-c="staff">התחל בהוספת עובד</button></div></div>`;
+  const r=reminders().filter(x=>!st.who||D[x.c].find(k=>k.id===x.id)?.staff===st.who),g=['באיחור','להיום','בשבוע הקרוב'];
+  const ms=D.messages.filter(m=>!m.to||m.to===me).sort(by('at',-1)).slice(0,3);
+  return`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${g.map((t,i)=>{const a=r.filter(x=>x.lvl===i);return`<section><h3>${t} (${a.length})</h3>${rows(a,x=>`<button class="row" data-a="${x.c==='cases'?'case':'edit'}" data-c="${x.c}" data-id="${x.id}"><div><strong>${esc(x.text)}</strong><small>${esc(x.sub)}</small></div><span class="tag${i?'':' hot'}">${heD(x.date).slice(0,5)}</span></button>`,'אין דברים פתוחים כאן')}</section>`}).join('')}</div>${ms.length?`<section><h3>הודעות אחרונות</h3>${rows(ms,msgR,'')}</section>`:''}`}],
+ cases:[()=>`<h2>תיקים</h2>${srch}<select id="flt" aria-label="מצב">${optH([['','תיקים פתוחים'],['*','כל התיקים'],...STAT],st.s)}</select>${add('cases','תיק חדש')}`,()=>rows(D.cases.filter(c=>(st.s==='*'||(st.s?c.status===st.s:open(c)))&&(has(c)||nm(c.staff).includes(st.q))).sort((a,b)=>(b.prio==='דחופה')-(a.prio==='דחופה')||by('nextDate')(a,b)),caseR,'לא נמצאו תיקים')],
+ inquiries:[()=>`<h2>פניות</h2>${srch}${add('inquiries','פנייה חדשה')}<button data-a="voice">הודעות מהקו</button>`,()=>rows(D.inquiries.filter(has).sort((a,b)=>(a.status==='טופלה')-(b.status==='טופלה')||by('date',-1)(a,b)),q=>`<div class="row"><div><strong>${esc(q.name)}</strong> <bdi class="n">${esc(q.phone)}</bdi><small>${esc(q.topic)} · ${esc(q.channel)} · ${heD(q.date)} · ${esc(nm(q.staff))}</small></div>${q.status==='פתוחה'?`${q.vm?playB(q.vm.m,q.vm.f):''}${q.phone?callB('inquiries',q.id):''}<button data-a="toCase" data-id="${q.id}">פתח תיק</button>`:'<span class="tag">טופלה</span>'}<button data-a="edit" data-c="inquiries" data-id="${q.id}">ערוך</button></div>`,'אין פניות')],
+ tasks:[()=>`<h2>משימות</h2>${srch}${add('tasks','משימה חדשה')}`,()=>rows(D.tasks.filter(has).sort((a,b)=>!!a.done-!!b.done||by('due')(a,b)),taskR,'אין משימות')],
+ attendance:[()=>`<h2>נוכחות</h2>${monthI()}<button data-a="new" data-c="attendance">רישום ידני</button>`,()=>{const o=D.attendance.find(a=>a.staff===me&&!a.out),a=D.attendance.filter(x=>x.date?.startsWith(st.m)),sum={};a.forEach(x=>sum[x.staff]=(sum[x.staff]||0)+hours(x));
+  return`<section class="empty">${me&&D.staff.some(s=>s.id===me)?`<h3>${esc(nm(me))}: ${o?'במשמרת מ-'+esc(o.in)+(o.date!==iso()?' ('+heD(o.date)+')':''):'לא במשמרת'}</h3><button class="p" data-a="clock">${o?'יציאה':'כניסה'}</button>`:'כדי להחתים, בחר למעלה מי עובד עכשיו.'}</section><div class="cols"><section><h3>שעות בחודש</h3>${rows(Object.entries(sum),([k,h])=>`<div class="row"><div>${esc(nm(k))}</div><strong><bdi class="n">${hh(h)}</bdi></strong></div>`,'אין רישומים בחודש הזה')}</section><section><h3>כל הרישומים</h3>${rows(a.sort((x,y)=>by('date',-1)(x,y)||by('in',-1)(x,y)),x=>ed('attendance',x,esc(nm(x.staff)),heD(x.date)+' · '+esc(x.in)+' עד '+esc(x.out||'עכשיו')+(x.note?' · '+esc(x.note):''),`<span class="tag"><bdi class="n">${x.out?hh(hours(x)):'פתוח'}</bdi></span>`),'אין רישומים')}</section></div>`}],
+ finance:[()=>`<h2>כספים</h2>${monthI()}${add('finance','תנועה חדשה')}`,()=>{if(!st.finance)return'<p class="empty">מסך הכספים פתוח למנהל בלבד.</p>';const a=D.finance.filter(x=>x.date?.startsWith(st.m)),s=(k,p)=>a.filter(x=>x.kind===k&&x.paid===p).reduce((t,x)=>t+(+x.amount||0),0),i=s('הכנסה','כן'),o=s('הוצאה','כן'),w=D.finance.filter(x=>x.kind==='הכנסה'&&x.paid==='לא').reduce((t,x)=>t+(+x.amount||0),0);
+  return`<div class="kpi"><div><b>${nis(i-o)}</b>יתרה בחודש</div><div><b>${nis(i)}</b>הכנסות שהתקבלו</div><div><b>${nis(o)}</b>הוצאות ששולמו</div><div class="hot"><b>${nis(w)}</b>חובות לקוחות, מכל החודשים</div></div>${rows(a.sort(by('date',-1)),x=>ed('finance',x,esc(x.desc),x.kind+' · '+heD(x.date)+(cs(x.case)?' · '+esc(cs(x.case).name):''),`${x.paid==='לא'?'<span class="tag hot">לא שולם</span>':''}<strong>${nis(+x.amount||0)}</strong>`),'אין תנועות בחודש הזה')}`}],
+ messages:[()=>`<h2>הודעות לעובדים</h2>${add('messages','הודעה חדשה')}`,()=>rows([...D.messages].sort(by('at',-1)),msgR,'אין הודעות')],
+ law:[()=>`<h2>עדכוני זכויות</h2>${srch}${add('law','עדכון חדש')}`,()=>`<section class="empty"><h3>איפה בודקים</h3><p>המערכת לא מושכת עדכונים לבד. כדאי לעבור פעם בשבוע על המקורות ולרשום כאן מה השתנה.</p><div class="acts"><a href="https://www.btl.gov.il">ביטוח לאומי</a><a href="https://www.gov.il">אתר הממשלה</a><a href="https://www.kolzchut.org.il">כל זכות</a></div></section>${rows(D.law.filter(has).sort(by('date',-1)),x=>`<div class="row"><div><strong>${esc(x.title)}</strong><small>${esc(x.area)} · ${heD(x.date)}</small>${esc(x.text)}${/^https:\/\//.test(x.link||'')?` <a href="${esc(x.link)}">למקור</a>`:''}</div><span class="tag ${x.ok==='כן'?'ok':'hot'}">${x.ok==='כן'?'נבדק':'לא נבדק'}</span><button data-a="edit" data-c="law" data-id="${x.id}">ערוך</button></div>`,'עדיין לא נרשמו עדכונים')}`],
+ manager:[()=>`<h2>תמונת מצב</h2>`,()=>{const o=D.cases.filter(open),r=reminders().filter(x=>!x.lvl),old=o.filter(c=>(c.log||[]).length&&days(c.log.at(-1).at)>=14),mx=Math.max(1,...STAT.map(s=>D.cases.filter(c=>c.status===s).length)),ap=D.cases.filter(c=>c.status==='אושר').length,rj=D.cases.filter(c=>c.status==='נדחה').length;
+  const n=COLS.reduce((t,c)=>t+D[c].filter(x=>x.sample).length,0);
+  return`<div class="kpi"><div><b>${o.length}</b>תיקים פתוחים</div><div class="${r.length?'hot':''}"><b>${r.length}</b>דברים באיחור</div><div><b>${D.inquiries.filter(q=>q.status==='פתוחה').length}</b>פניות פתוחות</div><div><b>${ap+rj?Math.round(ap/(ap+rj)*100)+'%':'אין עדיין'}</b>אושרו מתוך מה שהוחלט</div></div>
+  <div class="cols"><section><h3>תיקים לפי מצב</h3>${STAT.map(s=>{const k=D.cases.filter(c=>c.status===s).length;return`<div class="bar"><span>${s}</span><div><i style="width:${k/mx*100}%"></i></div><b>${k}</b></div>`}).join('')}</section>
+  <section><h3>עומס לפי עובד</h3>${rows([...D.staff.filter(s=>s.active!=='לא'),...(o.some(c=>!c.staff)?[{id:'',name:'לא שויך'}]:[])],s=>`<div class="row"><div>${esc(s.name)}<small>${D.tasks.filter(t=>!t.done&&(t.staff||'')===s.id).length} משימות פתוחות</small></div><strong>${o.filter(c=>(c.staff||'')===s.id).length} תיקים</strong></div>`,'אין עובדים')}</section>
+  <section><h3>תיקים בלי תיעוד 14 יום ומעלה</h3>${rows(old,caseR,'אין תיקים כאלה')}</section>
+  <section><h3>עובדים</h3>${rows(D.staff,s=>ed('staff',s,esc(s.name),esc(s.role)+(s.active==='לא'?' · לא פעיל':'')),'אין עובדים')}<div class="acts">${add('staff','עובד חדש')}</div></section></div>
+  <section><h3>גיבוי ונתונים</h3><p>הגיבוי כולל פרטי לקוחות. שמור אותו במקום מוגן.</p><div class="acts"><button data-a="backup">הורד גיבוי</button><button data-a="csv">הורד רשימת תיקים לאקסל</button><label>שחזור מגיבוי <input type="file" id="restore" accept=".json"></label>${n?`<button class="d" data-a="unsample">מחק נתונים לדוגמה (${n})</button>`:''}</div></section>`}],
+ help:[()=>`<h2>עזרה</h2><input id="q" type="search" placeholder="מה תרצה לדעת?" aria-label="שאלה">`,()=>{const w=st.q.split(/\s+/).filter(x=>x.length>1),a=HELP.map(h=>[h,w.filter(k=>h.join(' ').includes(k)).length]).filter(x=>!w.length||x[1]).sort((x,y)=>y[1]-x[1]);return rows(a,([h])=>`<div class="row"><div><strong>${h[0]}</strong><p>${h[1]}</p></div></div>`,'לא מצאתי תשובה. נסה מילה אחרת, או שאל את המנהל.')}]};
+function msgR(m){return`<div class="row"><div>${esc(m.text)}<small>מאת ${esc(nm(m.by))} · אל ${m.to?esc(nm(m.to)):'כל העובדים'} · ${heD(m.at)} ${esc((m.at||'').slice(11))}</small></div><button data-a="ask" data-c="messages" data-id="${m.id}">מחק</button></div>`}
+function nav(){const l=reminders().filter(x=>x.lvl<2).length;$('nav').innerHTML=Object.entries(VIEWS).filter(([k])=>k!=='finance'||st.finance).map(([k,t])=>`<a href="#${k}"${k===st.v?' aria-current="page"':''}>${t}${k==='today'&&l?`<b>${l}</b>`:''}</a>`).join('')}
+let barKey='';
+function draw(){nav();const s=[['','בחר שם'],...staffO().slice(1)];$('me').innerHTML=optH(s,me);$('me').disabled=!!st.lock;
+ const k=st.v+JSON.stringify(s);if(k!==barKey){const f=document.activeElement?.id;barKey=k;$('bar').innerHTML=V[st.v][0]();if($('q')){$('q').value=st.q;if(f==='q')$('q').focus()}}
+ $('list').innerHTML=st.ready[st.v]||st.ready.cases?V[st.v][1]():'<p class="empty">טוען…</p>';
+ if(st.dlg?.k==='case')caseD(st.dlg.id)}
+function go(){const h=location.hash.slice(1);const v=VIEWS[h]?h:'today';if(v!==st.v){st.v=v;st.q='';st.s=''}draw();$('nav').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})}
+addEventListener('hashchange',go);
+
+/* ---------- פעולות ---------- */
+async function file(name,text){try{{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}}catch(e){toast(e?.code==='declined'?'ההורדה בוטלה':'אי אפשר להוריד כאן. נסה מהמחשב.')}}
+const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+const nextCall=q=>{if(q?.length){const[a,...z]=q;callD(a.c,a.id,z)}else{shut();if(q)toast('רשימת השיחות הסתיימה')}};
+const A={shut,account:accountD,mfa:mfaD,logout:async()=>{try{if(ses)await auth('logout?scope=local',{},await token())}catch{}out()},copyS:async()=>{try{await navigator.clipboard.writeText($('sec').textContent);toast('המפתח הועתק')}catch{getSelection().selectAllChildren($('sec'));toast('המפתח סומן. בחר העתקה.')}},voice:voiceD,vretry:loadVoice,
+ vadd:async(b,el)=>{const v=st.dlg.vm.find(x=>x.id===b.id);if(!v)return;el.disabled=true;if(await save('inquiries',v.id,{name:'פונה מהקו',phone:v.phone,topic:'הודעה קולית',channel:'הקו',date:v.date<iso()?iso():v.date,status:'פתוחה',staff:me,notes:'הודעה קולית מ-'+heD(v.date)+' בשעה '+v.time,vm:{m:v.m,f:v.f}},'נוסף לפניות. אפשר לערוך שם ונושא.'))el.outerHTML='<span class="tag ok">נוסף</span>';else el.disabled=false},
+ vplay:async(b,el)=>{el.disabled=true;el.textContent='טוען…';try{const u=URL.createObjectURL(await lineAudio(b.m,b.f)),au=document.createElement('audio');au.controls=true;au.src=u;au.style.cssText='width:100%;flex:1 1 100%';el.closest('.row').append(au);el.remove();au.play().catch(()=>{})}
+  catch(e){toast(lineErr(e));el.disabled=false;el.textContent='האזן'}},
+ call:b=>callD(b.c,b.id),queue:()=>{const q=queue();q.length?nextCall(q):toast('אין שיחות ממתינות להיום')},skip:()=>nextCall(st.dlg.q),
+ copyN:async b=>{try{await navigator.clipboard.writeText(b.n);toast('המספר הועתק')}catch{getSelection().selectAllChildren($('dial').querySelector('bdi'));toast('המספר סומן. בחר העתקה.')}},
+ res:async(b,el)=>{const{c,id,q}=st.dlg,x=D[c].find(r=>r.id===id),n=$('call-note').value.trim(),t=b.r+(n?'. '+n:''),again=b.r!=='שיחה: ענה';el.disabled=true;
+  const u=c==='cases'?{log:logOf(x,t),...(again?{next:'לחזור ללקוח',nextDate:plus(1)}:{})}:{notes:[x.notes,heD(iso())+' '+t].filter(Boolean).join('\n'),...(again?{date:plus(1)}:{status:'טופלה'})};
+  if(await save(c,id,u,'השיחה תועדה'))q?nextCall(q):c==='cases'?caseD(id):shut();else el.disabled=false},new:b=>form(b.c),edit:b=>form(b.c,b.id),case:b=>caseD(b.id),
+ toCase:b=>{const q=D.inquiries.find(x=>x.id===b.id);form('cases',null,{...NEW('cases'),name:q.name,phone:q.phone,staff:q.staff||me,notes:[q.topic,q.notes].filter(Boolean).join('\n')});st.dlg.from=q.id},
+ ask:b=>{const x=D[b.c].find(r=>r.id===b.id);st.dlg={k:'ask'};show(`<h2>למחוק?</h2><p style="margin-top:12px">${F[b.c][0]}: ${esc(x?.name||x?.title||x?.desc||x?.text||nm(x?.staff))}. אי אפשר לבטל את המחיקה.</p><div class="acts"><button class="d" data-a="del" data-c="${b.c}" data-id="${b.id}">כן, מחק</button><button data-a="shut">לא</button></div>`)},
+ del:async b=>{if(await del(b.c,b.id))shut()},
+ clock:async()=>{const o=D.attendance.find(a=>a.staff===me&&!a.out);await(o?save('attendance',o.id,{out:hm()},'היציאה נרשמה'):save('attendance',null,{staff:me,date:iso(),in:hm(),out:'',note:''},'הכניסה נרשמה'))},
+ copy:async()=>{try{await navigator.clipboard.writeText($('letter').textContent);toast('הועתק')}catch{getSelection().selectAllChildren($('letter'));toast('הטקסט סומן. לחץ עליו ובחר העתקה.')}},
+ backup:()=>file('gibuy-'+iso()+'.json',JSON.stringify({app:'zchuyot',v:1,data:D},null,1)),
+ csv:()=>file('tikim-'+iso()+'.csv','\ufeff'+[['מספר','שם','טלפון','תחום','זכות','מצב','עובד','הצעד הבא','תאריך'],...D.cases.map(c=>[c.num,c.name,c.phone,c.area,c.right,c.status,nm(c.staff),c.next,c.nextDate])].map(r=>r.map(cell).join(',')).join('\r\n')),
+ sample:async(b,el)=>{el.disabled=true;el.textContent='טוען…';for(const[c,id,x]of SAMPLE())if(!await save(c,id,{...x,sample:true},''))return draw();me='s-1';toast('הנתונים לדוגמה נטענו');draw()},
+ unsample:()=>{st.dlg={k:'ask'};show('<h2>למחוק את הנתונים לדוגמה?</h2><p style="margin-top:12px">יימחקו רק רשומות שנטענו כדוגמה, כולל שינויים שעשית בהן. רשומות שהוספת בעצמך יישארו.</p><div class="acts"><button class="d" data-a="unsample2">כן, מחק</button><button data-a="shut">לא</button></div>')},
+ unsample2:async(b,el)=>{el.disabled=true;for(const c of COLS)for(const x of D[c].filter(x=>x.sample))if(!await del(c,x.id))return;shut();toast('הנתונים לדוגמה נמחקו')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset,b)});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='me'){me=t.value;try{localStorage.setItem('zch-me',me)}catch{}draw()}
+ if(t.dataset.task)save('tasks',t.dataset.task,{done:t.checked},t.checked?'בוצע':'הוחזר לרשימה');
+ 
+ if(t.id==='flt'){st.s=t.value;draw()}if(t.id==='who'){st.who=t.value;draw()}if(t.id==='mon'&&t.value){st.m=t.value;draw()}
+ if(t.id==='restore'&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.app!=='zchuyot')throw 0;st.restore=j.data;const n=COLS.reduce((k,c)=>k+(j.data[c]||[]).length,0);st.dlg={k:'ask'};show(`<h2>לשחזר ${n} רשומות?</h2><p style="margin-top:12px">רשומות קיימות שנמצאות גם בגיבוי יוחלפו. רשומות אחרות יישארו.</p><div class="acts"><button class="p" data-a="restore2">שחזר</button><button data-a="shut">ביטול</button></div>`)}catch{toast('זה לא קובץ גיבוי של המערכת.')}t.value=''}});
+A.restore2=async(b,el)=>{el.disabled=true;for(const c of COLS)for(const x of st.restore[c]||[])if(!await save(c,x.id,strip(x),''))return;shut();toast('השחזור הסתיים')};
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value.trim();$('list').innerHTML=V[st.v][1]()}});
+
+/* ---------- נתונים לדוגמה: נטענים רק בלחיצה ---------- */
+const SAMPLE=()=>{const c=(id,num,name,area,right,status,staff,next,nd,ok,ago,prio='רגילה')=>['cases',id,{num,name,phone:'000-000-'+num,area,right,status,prio,staff,next,nextDate:nd,notes:'',opened:plus(-ago-10),docs:[POA,...RIGHTS[area][right]].map((n,i)=>({n,ok:i<ok})),log:[{at:plus(-ago-10)+' 09:30',by:staff,text:'התיק נפתח'},{at:plus(-ago)+' 11:15',by:staff,text:'שיחה עם הלקוח'}]}];return[
+ ['staff','s-1',{name:'יעקב כהן',role:'מנהל',active:'כן',email:''}],['staff','s-2',{name:'משה לוי',role:'עובד',active:'כן',email:''}],['staff','s-3',{name:'שרה פרידמן',role:'עובד',active:'כן',email:''}],
+ c('c-1','1001','אברהם גולדברג','ביטוח לאומי','נכות כללית','איסוף מסמכים','s-2','להשיג מסמכים רפואיים',plus(-2),2,5,'דחופה'),c('c-2','1002','רבקה שטרן','ביטוח לאומי','ילד נכה','ממתין לתשובה','s-3','לברר מצב הבקשה',plus(0),4,3),c('c-3','1003','יצחק ברגר','מס הכנסה','החזר מס','הוגש','s-2','לוודא שהבקשה נקלטה',plus(4),4,1),c('c-4','1004','לאה רוזנברג','דיור','סיוע בשכר דירה','חדש','s-3','שיחת היכרות',plus(1),0,0),c('c-5','1005','דוד וייס','ביטוח לאומי','סיעוד','ערר','s-1','להגיש ערר',plus(2),3,16,'דחופה'),c('c-6','1006','חנה קליין','רשות מקומית','הנחה בארנונה','אושר','s-3','','',4,8),
+ ['tasks','t-1',{title:'להתקשר לקופת החולים',due:plus(-1),staff:'s-2',case:'c-1',done:false}],['tasks','t-2',{title:'לסרוק את טופסי 106',due:plus(0),staff:'s-2',case:'c-3',done:false}],['tasks','t-3',{title:'להזמין ציוד למשרד',due:plus(5),staff:'s-1',case:'',done:false}],
+ ['inquiries','q-1',{name:'שמואל הורוביץ',phone:'000-000-1071',topic:'שאלה על דמי אבטלה',channel:'טלפון',date:plus(-1),status:'פתוחה',staff:'s-3',notes:''}],['inquiries','q-2',{name:'מרים כץ',phone:'000-000-1072',topic:'תו חניה לנכה',channel:'הפניה',date:plus(0),status:'פתוחה',staff:'s-2',notes:''}],
+ ['attendance','a-1',{staff:'s-2',date:plus(-1),in:'09:00',out:'16:30',note:''}],['attendance','a-2',{staff:'s-3',date:plus(-1),in:'08:45',out:'14:00',note:''}],
+ ['finance','f-1',{kind:'הכנסה',amount:600,date:plus(0),desc:'שכר טרחה',case:'c-6',paid:'כן'}],['finance','f-2',{kind:'הוצאה',amount:180,date:plus(0),desc:'ציוד משרדי',case:'',paid:'כן'}],['finance','f-3',{kind:'הכנסה',amount:450,date:plus(0),desc:'שכר טרחה',case:'c-3',paid:'לא'}],
+ ['messages','m-1',{to:'',by:'s-1',at:plus(0)+' 08:30',text:'נא לעדכן ביומן הטיפול אחרי כל שיחה עם לקוח. תודה רבה!'}]]};
+
+go();boot();
+}
+</script></body></html>
